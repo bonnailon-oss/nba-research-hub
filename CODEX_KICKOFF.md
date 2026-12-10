@@ -1,0 +1,9 @@
+# First Codex task
+
+Act as the software engineering agent for NBA Research Hub. Read `AGENTS.md`, `README.md`, `docs/PRD.md`, `docs/METHODOLOGY.md`, and inspect the reference HTML. Use the requirements as the source of truth, not the fictional data in the prototype. Inspect repository state before changes.
+
+Complete milestone M1 only. First present a concise implementation plan and assumptions, then implement a local mobile-first Next.js + strict TypeScript application using deterministic, explicitly labeled demo fixtures. Verify currently supported dependency versions from official docs, pin versions and commit a lockfile. Build daily slate navigation, matchup tabs, expandable research, player game-log charts, source and injury panels, archive/revision views, and methodology journal preview. Provide accessible, responsive interfaces, loading/error/empty states, and schema-validated report import/export with no cloud writes. Define the canonical versioned JSON schema and corresponding types; add tests for invalid input, duplicate revision handling, missing vs zero, metric arithmetic, and demo isolation. If features cannot be completed, report exact gaps rather than claiming success.
+
+Do not provision Supabase/Vercel, connect a paid data API, publish the site, access existing unrelated projects, or introduce secrets. Do not implement automated wagering. Use only local fixtures. Plan future authenticated persistence and RLS in documentation. Do not present any demo metrics as verified NBA research. Do not claim that the methodology automatically improves.
+
+Run lint, typecheck, tests, build, and mobile/desktop checks when available. Provide actual results, files changed, limitations, instructions to run locally, and recommended next milestone. Stop at a reviewed local preview; request owner authorization before external resources or production deployment.

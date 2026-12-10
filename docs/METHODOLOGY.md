@@ -1,0 +1,26 @@
+# Baseline methodology | v1.0-draft
+
+Status: proposed, not statistically validated. This document formalizes the intended workflow, not proven predictive weights. All metrics and factors must be verified on historical as-of data before claiming improvement.
+
+## Pregame protocol
+1. Establish game identity, tipoff, local date, report cutoff, schedule context and source quality. Verify official availability/lineup information and note publication times; separate confirmed, probable, questionable and unknown information.
+2. Establish player role, projected minutes range, recent L5/L10/L20 and season distributions, per-minute rates, teammate availability splits and sample sizes. Use relevant comparable role periods; avoid treating tiny splits as definitive. Record opponent quality, home/away, rest and travel where supported.
+3. Assess pace, possessions, offensive/defensive efficiency, defensive scheme, positional matchup, rotation stability, usage/assist/rebound opportunities, foul risk, blowout scenarios and potential minutes restrictions. State direction, mechanism, strength of evidence and counterarguments. Avoid double-counting correlated factors.
+4. Start with a simple reference baseline (e.g., historical per-minute rate × projected minutes, defined separately per statistic). Document formula, time window, weighting and assumptions; no arbitrary numeric adjustments without support. For combined stats such as PRA, use consistent components and account for covariance when estimating uncertainty. Compare against available lines descriptively, recording source and timestamp. Missing model calibration means no numeric forecast probability.
+5. Present estimates/ranges, context, uncertainties, missing data, competing scenarios and sensitivity to minutes and role. Distinguish facts from qualitative judgments. Preserve the original report, timestamp, source list, model settings and methodology version; late news generates a new linked snapshot.
+
+## Postgame protocol
+Obtain final results from a reliable source. Preserve the pregame snapshot and record actuals separately. Record minutes residual, statistical residual, changes in availability, role or game environment and what was knowable at the cutoff. Use labels: data issue, model misspecification, contextual miss, unforeseeable event, variance, or unresolved. Multiple labels may apply. Do not infer causality solely from one result. DNP/void/postponed/incomplete outcomes are not zero and must follow documented exclusion policies.
+
+## Evaluation metrics
+Per stat type, sample and period: signed error = projection − actual; MAE = mean absolute error; RMSE = square root of mean squared error; minutes MAE separately. For genuinely probabilistic predictions of a defined binary event, Brier = mean squared difference of probability and observed 0/1 outcome; report reliability by probability bin and sample count. For prediction intervals, report empirical coverage and width. Report missingness, inclusion criteria, baseline, uncertainty intervals and sample sizes. Do not pool incompatible stat units without a defined normalization. Compare versions on identical eligible games when possible; account for dependence within games/days when estimating uncertainty. Historical threshold frequencies are not model probabilities. Financial results are not a substitute for predictive accuracy.
+
+## Continuous improvement governance
+- After each completed report: record observation, supporting evidence and competing explanations. Do not modify the active methodology because a single game differed from projections.
+- Periodically review recurring issues, prioritize hypotheses and predefine metric, direction, dataset, exclusions, minimum adequate sample and success threshold before evaluation. Thresholds depend on metric/data and must be documented rather than invented.
+- Fit/tune only on past training data, use validation data for model selection and an untouched chronological holdout or walk-forward protocol for final comparison. Use only information available at the historical cutoff. Freeze datasets and settings; check missingness, leakage, multiple testing and regime changes.
+- Compare against simple baseline and incumbent, on the same eligible cases; report paired error differences, uncertainty, practical impact, stability across roles/teams/time and limitations. Do not promote merely because in-sample metrics improved.
+- Maintain proposal status, evidence links, test settings, result, approval and version. Owner approves changes; retain retired versions, active pointer and rollback procedure. Monitor performance after release; pause or revert if evidence warrants. ChatGPT and Codex do not automatically retrain from these records.
+
+## Example improvement record (illustrative only)
+Hypothesis: role-conditioned per-minute assist rates outperform unconditional season rates for players whose starting ball-handler teammate is absent. Pre-register role definition, cutoff, sample eligibility, evaluation dates and MAE/calibration measures. Use only injury and lineup news available before tipoff. Compare against incumbent using held-out games; evaluate uncertainty and report failures. Status: proposed; no evidence collected and no active rule change.
